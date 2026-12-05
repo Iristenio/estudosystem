@@ -11,7 +11,7 @@ import { OndeTempoLateral } from '../componentes/OndeTempoLateral';
 import { ordenarDisciplinas } from '../../dominio/disciplinas';
 import { lerNumero } from '../../dominio/numeros';
 import { artigosLidosDaLei } from '../../dominio/artigos';
-import { cursosFora, itensDaDisciplina, paginasAnteriores, paginasSugeridas, resumoDoTipo, rotuloItem, tipoMaterialDaSessao, validarParadas } from '../../dominio/material';
+import { cursosFora, itensDaDisciplina, listaDaSessao, paginasAnteriores, paginasSugeridas, resumoDoTipo, rotuloItem, tipoMaterialDaSessao, validarParadas } from '../../dominio/material';
 import { CamposPaginaParada, lerParadas, type TextosParada } from '../componentes/CamposPaginaParada';
 import { itensDaJanela, JanelaMaterial } from '../componentes/JanelaMaterial';
 import {
@@ -135,9 +135,9 @@ function NovaSessao({
   const [janela, setJanela] = useState(false);
   const [escolhido, setEscolhido] = useState<{ id: string; rotulo: string } | null>(null);
   const disciplina = disciplinas.find((d) => d.id === disciplinaId);
-  const tipoMaterial = tipo ? tipoMaterialDaSessao(tipo) : null;
+  const tipoMaterial = tipo ? listaDaSessao(tipo) : null;
   const temLista = (d: Disciplina | undefined, t: TipoSessao | null) => {
-    const tm = t ? tipoMaterialDaSessao(t) : null;
+    const tm = t ? listaDaSessao(t) : null;
     return !!(d && tm && itensDaJanela(d, tm).length);
   };
 
@@ -304,7 +304,7 @@ function NovaSessao({
 
       <div class="rotulo">
         <span class="aula-com-lista">
-          <label for="campo-aula">Aula (opcional)</label>
+          <label for="campo-aula">{tipo === 'Pré-Aula' ? 'Aula que vai preparar (opcional)' : 'Aula (opcional)'}</label>
           {temLista(disciplina, tipo) && (
             <button type="button" class="link link-inline" onClick={() => setJanela(true)}>
               <IconeGrade /> Escolher da lista
@@ -327,6 +327,7 @@ function NovaSessao({
           concluidas={sessoes.filter((s) => s.status !== 'excluido' && s.situacao === 'concluida' && s.disciplina_id === disciplina.id)}
           aoEscolher={escolherDaLista}
           aoFechar={() => setJanela(false)}
+          preparar={tipo === 'Pré-Aula'}
         />
       )}
 
@@ -577,7 +578,7 @@ function Finalizar({ s, disciplinas, leis, sessoes }: { s: Sessao; disciplinas: 
           </div>
         </div>
       )}
-      {(s.tipo === 'Revisão' || (s.tipo === 'VideoAula' && !disciplina)) && <p class="dica">Nada mais a preencher: é só concluir.</p>}
+      {(s.tipo === 'Revisão' || s.tipo === 'Pré-Aula' || (s.tipo === 'VideoAula' && !disciplina)) && <p class="dica">Nada mais a preencher: é só concluir.</p>}
 
       {erros.length > 0 && (
         <ul class="erros" role="alert">

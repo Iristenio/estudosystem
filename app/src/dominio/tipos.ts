@@ -76,7 +76,8 @@ export interface Lei extends Registro {
 
 /* ---------------- Sessão de estudo (antiga aba Cronograma) ---------------- */
 
-export const TIPOS_SESSAO = ['PDF', 'VideoAula', 'Revisão', 'Lei Seca', 'Questões'] as const;
+/** R56 — 'Pré-Aula' (05/12/2026): olhar o material de apoio antes da videoaula. */
+export const TIPOS_SESSAO = ['Pré-Aula', 'PDF', 'VideoAula', 'Revisão', 'Lei Seca', 'Questões'] as const;
 export type TipoSessao = (typeof TIPOS_SESSAO)[number];
 
 /** andamento → pausada ⇄ andamento → finalizando (relógio congelado) → concluida */

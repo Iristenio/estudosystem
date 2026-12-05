@@ -52,7 +52,7 @@ disciplina: páginas, vídeo, lei seca e questões.
 ### 3.3 Sessão de estudo
 | Campo | Observação |
 |---|---|
-| Disciplina, Tipo, Aula (descrição) | Tipo: **PDF, VideoAula, Revisão, Lei Seca, Questões** |
+| Disciplina, Tipo, Aula (descrição) | Tipo: **Pré-Aula, PDF, VideoAula, Revisão, Lei Seca, Questões** |
 | Lei | Só no tipo Lei Seca |
 | Início, Fim | Data e hora completas |
 | Tempo pausado | Soma de todas as pausas |
@@ -104,7 +104,7 @@ Cada **curso** da disciplina tem a chave **"conta no total"**.
   - PDF: páginas;
   - Questões: total e acertos (acertos ≤ total; erros e % são calculados);
   - Lei Seca: **quais artigos** foram lidos, em faixas (R25). A quantidade é calculada sozinha;
-  - VideoAula e Revisão: nada extra.
+  - VideoAula, Revisão e Pré-Aula: nada extra.
 - **R7.** O cronômetro continua certo mesmo se o app for fechado ou o aparelho desligar. Ele é
   calculado pelos horários gravados, e não por um contador rodando.
 - **R8.** Ao abrir o app com uma sessão aberta, ele volta direto para o cronômetro dela.
@@ -252,6 +252,12 @@ Cada **curso** da disciplina tem a chave **"conta no total"**.
 - **R43.** **Prefixo como seção:** num curso com nomes como "1.2-Teoria da Constituição", o botão
   "Usar o prefixo do nome como seção" passa a seção 1, número 2, nome "Teoria da Constituição" — os
   itens (e as sessões ligadas a eles) continuam os mesmos. Números repetidos ficam como estavam.
+- **R56.** **Pré-Aula (05/12/2026):** tipo de sessão para olhar o material de apoio (ex.: resumos feitos
+  no Claude) **antes** da videoaula. Conta nas horas do ciclo e nos painéis como qualquer estudo. Ao
+  iniciar, o campo vira **"Aula que vai preparar"** e "Escolher da lista" abre a lista de
+  **videoaulas** da disciplina (já no próximo vídeo não visto), para anotar qual aula está preparando.
+  Escolher da lista só preenche a descrição: o vídeo **não** é marcado como visto (isso continua
+  sendo da sessão de Videoaula, R36). Na finalização, nada extra.
 - **R39.** **Escolher a aula pelo material:** na tela Estudar, ao escolher PDF ou Videoaula de uma
   disciplina com material lançado, abre uma janela com a lista do material daquele tipo (número e
   nome, por curso, em ordem crescente, com as marcas do mapa e o próximo destacado; a lista já abre

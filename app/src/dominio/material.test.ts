@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ItemMaterial } from './tipos';
 import { novaDisciplina } from './disciplinas';
 import {
+  listaDaSessao,
   aplicarMaterial,
   apagarCursoSemHistorico,
   codigoItem,
@@ -215,6 +216,14 @@ describe('sessões e mapa do material (R36, R37)', () => {
     expect(iniciarSessao('i1', { ...base, tipo: 'PDF' }).materiais_estudados).toEqual(['p2']);
     expect(iniciarSessao('i2', { ...base, tipo: 'Questões' }).materiais_estudados).toEqual([]);
     expect(iniciarSessao('i3', { ...base, tipo: 'VideoAula', materiais_estudados: undefined }).materiais_estudados).toEqual([]);
+  });
+
+  it('R56 — Pré-Aula escolhe a videoaula só como descrição: não marca o vídeo como visto', () => {
+    expect(listaDaSessao('Pré-Aula')).toBe('Video');
+    expect(tipoMaterialDaSessao('Pré-Aula')).toBeNull();
+    const s = iniciarSessao('pa', { disciplina_id: 'D1', tipo: 'Pré-Aula', aula: 'Vídeo 3 · BD III', lei_id: null, materiais_estudados: ['v3'] });
+    expect([s.aula, s.materiais_estudados]).toEqual(['Vídeo 3 · BD III', []]);
+    expect([listaDaSessao('PDF'), listaDaSessao('Revisão')]).toEqual(['PDF', null]);
   });
 
   it('escolhíveis: só o que conta, em ordem, mais os já escolhidos; sem o "Total anterior"', () => {

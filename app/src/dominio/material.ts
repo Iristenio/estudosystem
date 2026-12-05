@@ -320,6 +320,14 @@ export function resumoDoTipo(itens: ItemMaterial[], fora: string[], tipo: TipoMa
 
 /* ============================ Sessões e mapa do material (R36, R37) ============================ */
 
+/**
+ * R56 — lista para escolher a aula ao iniciar: a Pré-Aula escolhe a VIDEOAULA que vai preparar, mas só
+ * como descrição (não marca o vídeo como visto; isso continua com tipoMaterialDaSessao).
+ */
+export function listaDaSessao(tipo: Sessao['tipo']): TipoMaterial | null {
+  return tipo === 'Pré-Aula' ? 'Video' : tipoMaterialDaSessao(tipo);
+}
+
 /** Tipo de material de cada tipo de sessão (só PDF e VideoAula usam material). */
 export function tipoMaterialDaSessao(tipo: Sessao['tipo']): TipoMaterial | null {
   return tipo === 'PDF' ? 'PDF' : tipo === 'VideoAula' ? 'Video' : null;

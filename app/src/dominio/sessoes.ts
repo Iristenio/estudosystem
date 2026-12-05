@@ -8,6 +8,7 @@ import { formatarFaixas, lerFaixas } from './artigos';
 
 /** Nome de cada tipo como aparece na tela. */
 export const ROTULO_TIPO: Record<TipoSessao, string> = {
+  'Pré-Aula': 'Pré-aula',
   PDF: 'PDF',
   VideoAula: 'Videoaula',
   Revisão: 'Revisão',

@@ -13,6 +13,8 @@ interface Props {
   concluidas: Sessao[];
   aoEscolher: (item: ItemMaterial) => void;
   aoFechar: () => void;
+  /** R56 — Pré-Aula: escolher só preenche a aula que vai preparar (o vídeo não é marcado). */
+  preparar?: boolean;
 }
 
 /** Itens que a janela mostra; vazio = a janela nem abre. */
@@ -20,7 +22,7 @@ export function itensDaJanela(d: Disciplina, tipo: TipoMaterial): ItemMaterial[]
   return itensEscolhiveis(itensDaDisciplina(d), cursosFora(d), tipo);
 }
 
-export function JanelaMaterial({ disciplina, tipo, concluidas, aoEscolher, aoFechar }: Props) {
+export function JanelaMaterial({ disciplina, tipo, concluidas, aoEscolher, aoFechar, preparar = false }: Props) {
   const itens = itensDaDisciplina(disciplina);
   const lista = itensEscolhiveis(itens, cursosFora(disciplina), tipo);
   const mapa = new Map(mapaDoMaterial(lista, concluidas).map((m) => [m.item.id, m]));
@@ -42,13 +44,15 @@ export function JanelaMaterial({ disciplina, tipo, concluidas, aoEscolher, aoFec
     <div class="dialogo-veu" onClick={aoFechar}>
       <div class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="janela-material-titulo" onClick={(e) => e.stopPropagation()}>
         <div class="dialogo-topo">
-          <h2 id="janela-material-titulo">Escolha o {nome}</h2>
+          <h2 id="janela-material-titulo">{preparar ? 'Qual aula vai preparar?' : `Escolha o ${nome}`}</h2>
           <button type="button" class="botao-icone" aria-label="Fechar" onClick={aoFechar}>
             <IconeFechar />
           </button>
         </div>
         <p>
-          {disciplina.nome} · a aula será preenchida e o {nome} já virá marcado ao finalizar.
+          {preparar
+            ? `${disciplina.nome} · só anota a aula na sessão; o ${nome} continua não visto até a Videoaula.`
+            : `${disciplina.nome} · a aula será preenchida e o ${nome} já virá marcado ao finalizar.`}
         </p>
         <div class="janela-material-lista">
           {cursos.map((c) => (
